@@ -46,8 +46,6 @@
 cso_get_data <- function(table_code, pivot_format = "wide", wide_format = lifecycle::deprecated(), include_ids = FALSE,
                          id_list = NULL, use_factors = TRUE,use_dates = FALSE, cache = FALSE, flush_cache = TRUE) {
   
-  table_code <- toupper(table_code)
-  
   #check if user supplied "wide_format" instead of "pivot_format"
   if (lifecycle::is_present(wide_format)) {
     
@@ -62,9 +60,7 @@ cso_get_data <- function(table_code, pivot_format = "wide", wide_format = lifecy
   Statistic=value=STATISTIC=Value=NULL
   
   # Set path to or download data --------
-  if (substr(
-    table_code, nchar(table_code) - 4, nchar(table_code)
-  ) == ".json") {
+  if (endsWith(tolower(table_code), ".json")) {
     if (file.exists(table_code)) {
       json_data <- table_code
     } else {
